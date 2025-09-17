@@ -99,14 +99,6 @@ CREATE TABLE sma_stat_dep.tbl_ent(
   tstp TIMESTAMP
 );
 
-CREATE TABLE sma_stat_dep.tbl_fx_rates(
-  id SERIAL PRIMARY KEY,
-  index VARCHAR(10),  
-  batch_size INT,
-  rate REAL, 
-  id_date_currency VARCHAR(20) UNIQUE
-  );
-
 CREATE TABLE sma_stat_dep.tbl_attrs(
   id BIGSERIAL PRIMARY KEY,
   code VARCHAR(100) UNIQUE,
@@ -130,3 +122,12 @@ CREATE TABLE sma_stat_dep.tbl_attr_values(
 );
 
 CREATE INDEX idxgin_a_values ON sma_stat_dep.tbl_attr_values USING GIN (a_value);
+
+CREATE SCHEMA IF NOT EXISTS sma_vault;
+
+CREATE TABLE IF NOT EXISTS sma_vault.vault_files (
+    id BIGINT PRIMARY KEY,
+    schedule_id BIGINT NOT NULL,
+    json_file JSONB,
+    original_file BYTEA
+);
